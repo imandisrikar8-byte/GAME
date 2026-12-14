@@ -1,0 +1,19 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Vite dev server (127.0.0.1:5173)",
+			"type": "shell",
+			"command": "C:\\Users\\Student.DESKTOP-L66STAV.000\\AppData\\Local\\Programs\\modi-node-v22.16.0\\node-v22.16.0-win-x64\\node.exe",
+			"args": [
+				"node_modules\\vite\\bin\\vite.js",
+				"--host",
+				"127.0.0.1",
+				"--port",
+				"5173"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

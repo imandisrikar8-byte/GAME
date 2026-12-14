@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12182a" />
+    <meta name="description" content="MODI: NEON CITY" />
+    <title>MODI: NEON CITY</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game"></div>
+      <div id="neon-tint" aria-hidden="true"></div>
+      <div class="topbar">
+        <div class="brand"><span class="brand-mark">M</span><span>MODI <small>CITY EXPLORER</small></span></div>
+        <div class="location"><span class="live-dot"></span> SUNNY SIDE DISTRICT <span id="time-of-day" class="time-of-day">DAY</span></div>
+      </div>
+      <div class="render-tools">
+        <span id="fps-counter" class="fps-counter" aria-live="off">-- FPS</span>
+        <div id="weapon-hud" class="weapon-hud" aria-label="Machine gun status">
+          <strong>MACHINE GUN</strong>
+          <span id="weapon-ammo">30 / 270</span>
+          <em id="weapon-state">ACTIVE</em>
+        </div>
+      </div>
+      <div id="weapon-toast" class="weapon-toast hidden" role="status">MACHINE GUN EQUIPPED (PRESS G)</div>
+      <section class="hud" aria-label="Player status">
+        <div class="hud-title">EXPLORER <span>01</span></div>
+        <div class="coordinates"><span>POSITION</span><strong id="coordinates">X 0.0&nbsp;&nbsp; Z 0.0</strong></div>
+        <div class="cash-readout"><span id="cash-total">$0</span><strong id="cash-toast" class="hidden">+$0</strong></div>
+        <div id="wanted-level" class="wanted-level hidden" aria-label="Wanted level"></div>
+        <div class="stamina-label"><span>SPRINT ENERGY</span><strong id="stamina-value">100%</strong></div>
+        <div class="stamina-track"><div id="stamina-fill"></div></div>
+        <div class="status-line"><span class="status-dot"></span><span id="status">Ready to explore</span></div>
+      </section>
+      <div class="crosshair" aria-hidden="true"><i></i><i></i></div>
+      <div id="vehicle-prompt" class="vehicle-prompt hidden" role="status">
+        <span class="key">E</span><span id="vehicle-prompt-action">PRESS TO HIJACK</span><strong id="nearby-vehicle">TRAFFIC</strong>
+      </div>
+      <div id="drink-prompt" class="vehicle-prompt drink-prompt hidden" role="status">
+        <span class="key">E</span><span>PRESS E TO ORDER</span><strong>DRINK</strong>
+      </div>
+      <div id="advait-shout" class="advait-shout hidden" role="status">I AM SHORT</div>
+      <div id="mall-prompt" class="vehicle-prompt mall-prompt hidden" role="status">
+        <span class="key">E</span><span id="mall-prompt-action">PRESS E TO USE ELEVATOR</span><strong id="mall-prompt-name">GRAND MALL</strong>
+      </div>
+      <div id="mall-floor-label" class="mall-floor-label hidden" aria-live="polite"></div>
+      <div id="mall-banner" class="mall-banner hidden" role="status"></div>
+      <section id="mall-elevator" class="mall-elevator hidden" aria-label="Elevator floor selector">
+        <div class="mall-elevator-header">
+          <div class="mall-elevator-eyebrow">SUNNY SIDE GRAND MALL</div>
+          <button id="mall-elevator-close" type="button" aria-label="Close floor selector">×</button>
+        </div>
+        <h2>Select a floor</h2>
+        <div class="mall-floor-options">
+          <button type="button" data-mall-floor="1"><span>1</span>Supermarket &amp; Lobby</button>
+          <button type="button" data-mall-floor="2"><span>2</span>Sneaker &amp; Shoe Vault</button>
+          <button type="button" data-mall-floor="3"><span>3</span>Designer Fashion</button>
+          <button type="button" data-mall-floor="4"><span>4</span>Food Court &amp; Restaurants</button>
+          <button type="button" data-mall-floor="5"><span>5</span>IMAX Movie Theater</button>
+        </div>
+        <small>PRESS 1–5 TO SELECT · ESC TO CLOSE</small>
+      </section>
+      <div id="npc-prompt" class="vehicle-prompt npc-prompt hidden" role="status">
+        <span id="npc-prompt-key" class="key">F</span>
+        <span id="npc-prompt-action">PRESS TO RECRUIT</span>
+        <strong id="npc-prompt-name">AVANEESH</strong>
+      </div>
+      <section id="drive-hud" class="drive-hud hidden" aria-label="Vehicle status">
+        <div class="drive-label">VEHICLE <span id="vehicle-kind">CITY CRUISER</span></div>
+        <div class="speed-readout"><strong id="vehicle-speed">0</strong><span>KM/H</span></div>
+        <div id="drive-status">WASD DRIVE · SHIFT BOOST</div>
+      </section>
+      <section id="foot-controls" class="controls" aria-label="Controls">
+        <div class="control"><span class="key">W</span><span class="key-row"><span class="key">A</span><span class="key">S</span><span class="key">D</span></span><span class="control-copy">MOVE</span></div>
+        <div class="control"><span class="key wide">SHIFT</span><span class="control-copy">SPRINT</span></div>
+        <div class="control"><span class="key wide">SPACE</span><span class="control-copy">JUMP</span></div>
+        <div class="control"><span class="key">H</span><span class="control-copy">HOME</span></div>
+        <div class="control"><span class="key">G</span><span class="control-copy">GUN</span></div>
+        <div class="control"><span class="key">R</span><span class="control-copy">RELOAD</span></div>
+        <div class="control"><span class="mouse-icon"></span><span class="control-copy">LOOK</span></div>
+      </section>
+      <section id="drive-controls" class="controls drive-controls hidden" aria-label="Driving controls">
+        <div class="control"><span class="key">W</span><span class="key-row"><span class="key">A</span><span class="key">S</span><span class="key">D</span></span><span class="control-copy">DRIVE</span></div>
+        <div class="control"><span class="key wide">SPACE</span><span id="drive-space-label" class="control-copy">DRIFT</span></div>
+        <div class="control"><span class="key wide">SHIFT</span><span id="drive-boost-label" class="control-copy">NITRO</span></div>
+        <div class="control"><span class="key">H</span><span class="control-copy">HONK</span></div>
+        <div class="control"><span class="key">E</span><span class="control-copy">EXIT</span></div>
+      </section>
+      <section id="vip-dialogue" class="vip-dialogue hidden" aria-label="Srikar's dialogue">
+        <div class="vip-dialogue-header"><span>THE VIP CORNER</span><button id="vip-dialogue-close" type="button" aria-label="Close dialogue">×</button></div>
+        <strong>SRIKAR</strong>
+        <p id="vip-dialogue-line"></p>
+        <div class="vip-boost-status">VIP SPEED &amp; STUNT BOOST <span id="vip-boost-time">30s</span></div>
+        <small>PRESS T TO CLOSE</small>
+      </section>
+      <section id="title-screen" class="title-screen" aria-label="Main menu">
+        <div class="title-card">
+          <div class="title-eyebrow"><span></span> A CITY THAT NEVER SITS STILL</div>
+          <h1>MODI: <span>NEON CITY</span></h1>
+          <p class="creator-credit">Created by <strong>Srikar, Avaneesh, and Ayansh</strong></p>
+          <button id="play-button" class="play-button" type="button">PLAY <span>↗</span></button>
+          <div class="title-controls"><span>WASD MOVE</span><i></i><span>SHIFT SPRINT</span><i></i><span>SPACE JUMP</span><i></i><span>N TIME</span><i></i><span>MOUSE LOOK</span></div>
+        </div>
+      </section>
+      <div class="footer-note">A LITTLE PLACE TO WANDER <span>✦</span></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
